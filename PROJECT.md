@@ -1,6 +1,6 @@
 # GawainBoard: Group Project Kanban
 
-**Developer:** Kenjie Donque (BSIT-3A) · **Users:** Board owner, Member
+**Developer:** Kenjie Donque (BSIT-3A) · **Users:** Board owner, Member  
 **Final pull request deadline:** Friday, December 4
 
 ---
@@ -23,7 +23,7 @@ To develop a Kanban board where each task card has an owner, a status and a due 
 - Key feature: cards move between To do, Doing and Done, with overdue cards flagged and a count of open cards per member
 - Search or filter on the main list, with pagination once records pass 20
 
-**Main CRUD resources (minimum):** Boards, Cards, Comments
+**Main CRUD resources (minimum):** Boards, Cards, Comments  
 **Key feature beyond CRUD:** Cards move between To do, Doing and Done, with overdue cards flagged and a count of open cards per member
 
 ## Who can do what
