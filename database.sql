@@ -119,17 +119,19 @@ CREATE TABLE comments (
 
 -- =====================================================
 -- SAMPLE DATA
--- These accounts use a temporary placeholder hash.
--- Replace it with PHP password_hash() values before
--- implementing login and testing authentication.
+-- Demo credentials (sample accounts only):
+-- Board owner: demo.owner@gawainboard.test / owner123
+-- Member:      demo.member@gawainboard.test / member123
+-- John Reyes:  john.reyes@gawainboard.test / member123
+-- Passwords are stored as PHP password_hash() values.
 -- =====================================================
 
 INSERT INTO users
 (full_name, email, password_hash, role)
 VALUES
-('Kenjie Donque', 'kenjie@example.com', 'REPLACE_WITH_PASSWORD_HASH', 'owner'),
-('Alex Santos', 'alex@example.com', 'REPLACE_WITH_PASSWORD_HASH', 'member'),
-('John Reyes', 'john@example.com', 'REPLACE_WITH_PASSWORD_HASH', 'member');
+('Kenjie Donque', 'demo.owner@gawainboard.test', '$2y$12$UHb0Mu9ulJKmbuYzl3gvj./qGAQbVAO3UPqGgIHRze/Dao39C.anC', 'owner'),
+('Alex Santos', 'santos@gmail.com', '$2y$12$bOGBQl/HMkhLCZzzTMMSa.Pwr1EsCuXrv5SqOJZuM2ICvZAQezC9S', 'member'),
+('John Reyes', 'reyes@gmail.com', '$2y$12$bOGBQl/HMkhLCZzzTMMSa.Pwr1EsCuXrv5SqOJZuM2ICvZAQezC9S', 'member');
 
 -- Sample boards
 

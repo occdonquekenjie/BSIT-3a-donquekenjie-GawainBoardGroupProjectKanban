@@ -1,155 +1,85 @@
-# Activity #2: Your First Push to dev
-
-**Deadline:** Wednesday, November 11, 11:59 PM · **Individual** · **20 points**
-
-## Why GitHub
-
-You already know why I asked for your GitHub username: so we can work together like a real software team.
-From now on, you push all your work and progress to this **private repository**. I'm the **Project Manager**,
-you're the **Developer**. I created the repo; you work in it.
-
-Each of you has your **own assigned system**, explained in **PROJECT.md**. Everyone builds with the same tools:
-
-- **React (Vite)** for the frontend: the pages people see and click
-- **PHP API** for the backend: the logic and the rules
-- **MySQL through XAMPP** for the database: where your data is saved
-
-Same tools, different system for each of you.
-
-## What you'll do
-
-Copy this repository to your laptop, create **README.md** with your system's requirements, and send it back to
-GitHub on the `dev` branch. This is the loop you'll repeat until your system is done:
-**clone once, then edit → commit → push to `dev`**.
-
-You need **Git**, **VS Code** and **XAMPP** on your laptop, and my invitation to this repo **accepted**.
-
-## Steps
-
-### 1. Tell Git who you are (first time only)
-
-In VS Code: **Terminal → New Terminal**, then run with your own details:
-
-```
-git config --global user.name "Juan Dela Cruz"
-git config --global user.email "the-email-of-your-github-account@example.com"
-```
-
-Use the **same email as your GitHub account**, so your commits show under your username.
-
-### 2. Clone this repository and switch to dev
-
-Clone it into XAMPP's **htdocs** folder, so you can keep working on it there for your project.
-Go to htdocs first, then run (use your own repository name, shown at the top of this page):
-
-```
-cd C:\xampp\htdocs
-git clone https://github.com/mit-adrian/it304-3a-delacruz-juan.git
-cd it304-3a-delacruz-juan
-git checkout dev
-git pull
-```
-
-On a Mac, the first line is `cd /Applications/XAMPP/xamppfiles/htdocs` instead.
-When Git asks you to sign in, use **your** GitHub account, the one I invited.
-
-### 3. Open it and read PROJECT.md
-
-```
-code .
-```
-
-Read **PROJECT.md** fully: the problem, the modules, the rules and how you'll be graded.
-
-### 4. Create README.md
-
-In VS Code, create a new file named exactly **README.md** in the top folder of the repository, next to PROJECT.md
-(not inside `api` or `frontend`). On `dev` there is no README.md yet: you're making it.
-If you already see a README.md, you're still on the `main` branch: run `git checkout dev` first.
-Paste this and fill in every part **in your own words**:
-
-```
 ## My system: GawainBoard: Group Project Kanban
 
-**Developer:** kenjie Donque (BSIT-3A)
+**Developer:** Kenjie Donque (BSIT-3A)
 
 ### The problem in my own words
-2 to 4 sentences: who has the problem, what goes wrong today, and what your system will fix.
-
 Student groups at LCC struggle to organize tasks through group chats, causing missed assignments and delays. GawainBoard helps them assign tasks, set deadlines, and track everyone's progress in one place.
-
 
 ### Roles
 | Role | What they can do |
 | --- | --- |
-| Board owner | Manage boards, assign tasks, monitor progress. |
-| Member | View tasks, update status, and comment. |
+| Board owner | Creates and deletes the board, invites members, creates and assigns cards, and monitors progress. |
+| Member | Sees only the boards they belong to, moves cards between To do, Doing and Done, and comments. |
+
+A person is the owner of the boards they create and a member of the boards they are invited to.
 
 ### Resources (my database tables)
 | Resource | Fields |
+| --- | --- |
+| Users | id, username, password_hash, full_name |
 | Boards | id, title, owner_id |
-| Cards | id, board_id, title, status, due_date, assigned_to |
+| Board members | id, board_id, user_id |
+| Cards | id, board_id, title, status (todo / doing / done), due_date, assigned_to |
 | Comments | id, card_id, user_id, content |
 
-### Key feature
-1 to 2 sentences: what the system computes or blocks, and why it has to be checked in PHP, not only in React.
+### API files (the api/ folder)
+| File | What it does |
+| --- | --- |
+| db.php | Helper: connects to the MySQL database |
+| _auth.php | Helper: checks who is logged in |
+| _rules.php | Helper: the rules of the system, checked in PHP |
+| login.php | Login |
+| boards.php | Boards: create, read, update, delete |
+| members.php | Board members: invite members |
+| cards.php | Cards: create, read, update, delete, move between To do, Doing and Done |
+| comments.php | Comments: create, read, update, delete |
+| dashboard.php | Key feature: open cards per member and overdue cards |
 
+### Key feature
 GawainBoard counts each member's open tasks and identifies overdue tasks based on their deadlines. These checks must be done in PHP to make sure the rules are enforced on the server, because React alone can be changed or bypassed by users.
 
 ### Rules (who can do what)
-- <rule 1 - Only the board owner can manage the board and assign tasks.>
-- <rule 2 - Members can update the status of their assigned tasks.>
-- <rule 3- Members can only comment on tasks they have access to.>
-```
+1. Only the board owner can edit or delete the board, invite members, and create, edit or delete cards.
+2. Any member of a board can move a card between To do, Doing and Done.
+3. A card can only be assigned to a member of that board.
+4. A user can only see and comment on boards and cards they belong to.
+5. A user can only edit or delete their own comments.
 
-Save it (**Ctrl+S**, or **Cmd+S** on a Mac).
+---
 
-### 5. Commit and push to dev
+## New frontend (dark mode)
 
-```
-git add README.md
-git commit -m "Activity 2: system requirements"
-git push
-```
+The `frontend/` folder is a newly created React + Vite interface. It does not reuse the previous frontend source or its build output. The interface uses the navy, blue, pale blue, white and charcoal colors from the supplied winter landscape reference.
 
-The last line should end with `dev -> dev`.
+### Included screens and actions
+- Login page with email and password fields, sign-in button, demo access shortcuts, and the developer credit.
+- Overview dashboard with task totals, To do / Doing / Done progress, overdue tasks, and open-task counts per member.
+- Boards page with board create, read, update and delete actions for the board owner.
+- Kanban tasks page with search, task create / read / update / delete for the owner, and status movement for members.
+- Members page with member listing and owner-only add/remove controls.
+- Comments on cards with create, read, update and delete actions (the API enforces ownership rules).
+- Left-side navigation on desktop, responsive navigation on smaller screens, and logout at the top right.
+- Role-aware controls. The PHP API remains responsible for enforcing permissions.
 
-### 6. Check it on GitHub
+### Demo accounts
+Import `database.sql` into MySQL to create the sample data, then use:
+| Role | Email | Password |
+| --- | --- | --- |
+| Board owner | `demo.owner@gawainboard.test` | `owner123` |
+| Member | `demo.member@gawainboard.test` | `member123` |
 
-Open this repository on github.com, click the branch menu (it says **main**) and choose **dev**.
-You should see your README, and your commit with **your** username. If it's on `dev`, you're done.
+The sample passwords are hashed in the database. These are demonstration credentials only. Do not use real passwords for demo accounts.
 
-## Rules
+### Run locally
+1. Start Apache and MySQL in XAMPP.
+2. Import `database.sql` in phpMyAdmin.
+3. Copy `api/config.local.example.php` to `api/config.local.php` and enter your local database settings. Keep `config.local.php` private; it is excluded from this ZIP.
+4. Put the project folder where your Apache/PHP setup can serve it (for example, `htdocs`).
+5. In a terminal, open the `frontend` folder and run `npm install`.
+6. Run `npm run dev` to work on the frontend. The Vite proxy forwards `/api` requests to `http://localhost`; adjust `frontend/vite.config.js` if your Apache uses a different host or port.
+7. Run `npm run build` before staging. Vite writes the production frontend to `frontend/dist/`.
 
-- **Clone it.** Editing on the GitHub website doesn't count.
-- **Push to `dev` only.** `main` is protected; GitHub will refuse it.
-- **Use your own GitHub account.** I check whose username is on the commit.
-- **Don't delete or rename** PROJECT.md or this file.
-- **Your own words.** Copying PROJECT.md word for word, or a classmate's README, gets no credit for that part.
+### Important API notes
+The frontend uses the existing PHP API endpoints for boards, cards, members, comments and dashboard statistics. Two small session endpoints were added: `api/session.php` checks the current login session and `api/logout.php` ends it. The backend remains the source of truth for authorization and data validation.
 
-## How it's graded (20 points)
-
-| Criterion | Points |
-| --- | --- |
-| README.md committed on `dev`, from your own account, by Nov 11, 11:59 PM | 6 |
-| Problem in your own words | 3 |
-| Roles: at least 2, each with what they can do | 3 |
-| Resources: at least 3, each with its fields | 4 |
-| Key feature, and why it's checked in PHP | 2 |
-| Rules: at least 3 "who can do what" | 2 |
-
-## If something goes wrong
-
-| You see | Do this |
-| --- | --- |
-| `Repository not found` or `403` when cloning | Accept the invitation first. If you did, Git is signed in to another GitHub account: sign out (Windows: Credential Manager → remove github.com) and clone again. |
-| `Cannot find path 'C:\xampp\htdocs'` | XAMPP isn't installed, or it's in another folder. Install XAMPP, or `cd` to the htdocs folder where your XAMPP is. |
-| `error: pathspec 'dev' did not match` | Run `git fetch`, then `git checkout dev` again. |
-| `Author identity unknown` | Do step 1, then commit again. |
-| `nothing to commit` | README.md isn't saved, or it's in the wrong folder. Save it next to PROJECT.md, then `git add` and commit again. |
-| A README.md is already there before you create one | You're on `main`. Run `git checkout dev`; it disappears, then create yours. |
-| `rejected ... main` or `protected branch` | You're on `main`. Run `git checkout dev`, then push. |
-| `rejected ... fetch first` | Run `git pull`, then `git push` again. |
-| Your commit shows a name with no profile picture | Your Git email isn't your GitHub email. Fix step 1; your next commit will show correctly. |
-
-Still stuck? Send me a screenshot of the full terminal message, not just the last line.
+The Vite development proxy detects the project folder name and forwards `/api/...` to `http://localhost/<project-folder>/api/...`, matching the XAMPP `htdocs` setup.

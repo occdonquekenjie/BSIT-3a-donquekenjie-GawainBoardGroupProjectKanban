@@ -157,9 +157,7 @@ switch ($method) {
         } else {
             $status = (string)($data['status'] ?? '');
 
-            if ((int)$card['assigned_to'] !== (int)$user['id']) {
-                json_out(['error' => 'You can only update your assigned cards'], 403);
-            }
+        // Members can move any card on boards they belong to.
 
             if (!in_array($status, ['To do', 'Doing', 'Done'], true)) {
                 json_out(['error' => 'Invalid card status'], 422);

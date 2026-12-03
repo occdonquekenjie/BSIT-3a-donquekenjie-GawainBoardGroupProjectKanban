@@ -34,8 +34,9 @@ if (!$user || !password_verify($password, $user['password_hash'])) {
     json_out(['error' => 'Invalid email or password'], 401);
 }
 
-// Start the session and save the logged-in user.
+// Start the session and regenerate its ID after login.
 start_auth_session();
+session_regenerate_id(true);
 
 $_SESSION['user'] = [
     'id' => (int)$user['id'],
