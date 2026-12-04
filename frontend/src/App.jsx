@@ -140,39 +140,26 @@ const paginatedCards = visibleCards.slice(
   <div className="demo-row">
     <span>Board owner</span>
     <button onClick={() => {
-      setEmail('admin');
-      setPassword('admin123');
+      setEmail('demo.owner@gawainboard.test');
+      setPassword('owner123');
     }}>
       Use account <b>↗</b>
     </button>
   </div>
-  <small>admin · admin123</small>
+  <small>demo.owner@gawainboard.test · owner123</small>
 
   <div className="demo-separator" />
 
   <div className="demo-row">
-    <span>Alex Santos — Member</span>
+    <span>Member</span>
     <button onClick={() => {
-      setEmail('santos@gmail.com');
-      setPassword('student123');
+      setEmail('demo.member@gawainboard.test');
+      setPassword('member123');
     }}>
       Use account <b>↗</b>
     </button>
   </div>
-  <small>santos@gmail.com · student123</small>
-
-  <div className="demo-separator" />
-
-  <div className="demo-row">
-    <span>John Reyes — Member</span>
-    <button onClick={() => {
-      setEmail('reyes@gmail.com');
-      setPassword('student123');
-    }}>
-      Use account <b>↗</b>
-    </button>
-  </div>
-  <small>reyes@gmail.com · student123</small>
+  <small>demo.member@gawainboard.test · member123</small>
 </div>
 
       <div className="login-credit">Developed by <strong>Donque, Kenjie</strong></div>
