@@ -129,7 +129,7 @@ CREATE TABLE comments (
 INSERT INTO users
 (full_name, email, password_hash, role)
 VALUES
-('Kenjie Donque', 'demo.owner@gawainboard.test', '$2y$12$UHb0Mu9ulJKmbuYzl3gvj./qGAQbVAO3UPqGgIHRze/Dao39C.anC', 'owner'),
+('Kenjie Donque', 'kenjie.owner@gmail.com', '$2y$12$UHb0Mu9ulJKmbuYzl3gvj./qGAQbVAO3UPqGgIHRze/Dao39C.anC', 'owner'),
 ('Alex Santos', 'santos@gmail.com', '$2y$12$bOGBQl/HMkhLCZzzTMMSa.Pwr1EsCuXrv5SqOJZuM2ICvZAQezC9S', 'member'),
 ('John Reyes', 'reyes@gmail.com', '$2y$12$bOGBQl/HMkhLCZzzTMMSa.Pwr1EsCuXrv5SqOJZuM2ICvZAQezC9S', 'member');
 
